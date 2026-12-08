@@ -1,0 +1,10 @@
+data/
+node_modules/
+
+.env
+.env.*
+.idea/
+.DS_Store
+*.tar.gz
+*.zip
+/mom-index/

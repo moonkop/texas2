@@ -1,0 +1,7 @@
+*
+!Dockerfile
+!package.json
+!server.js
+!poker.js
+!public/
+!public/**

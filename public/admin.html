@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Texas2 负债管理</title>
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="/admin.js"></script>
+</head>
+<body>
+  <main>
+    <header><div class="brand"><span class="brand-icon" aria-hidden="true">♠</span> Texas2</div><a class="meta" href="/">返回游戏</a></header>
+    <h1>玩家负债管理</h1>
+    <form id="unlock" class="panel row">
+      <label>管理员口令<input type="password" required autocomplete="off"></label>
+      <button class="primary">进入管理</button>
+    </form>
+    <section id="manage" hidden>
+      <form id="search" class="panel row">
+        <label>昵称或玩家 ID<input type="search"></label>
+        <button>查询</button>
+        <button id="lock" type="button">退出管理</button>
+      </form>
+      <button id="clear-debts" type="button">清空所有玩家负债</button>
+      <div id="players"></div>
+    </section>
+    <p id="admin-status" role="status"></p>
+    <dialog id="admin-confirm" aria-labelledby="confirm-title">
+      <h2 id="confirm-title"></h2><p id="confirm-message"></p>
+      <div class="overlay-actions"><button type="button" id="confirm-cancel">取消</button><button type="button" id="confirm-yes" class="primary">确认</button></div>
+    </dialog>
+    <dialog id="player-history" aria-labelledby="player-history-title">
+      <div class="heading"><h2 id="player-history-title"></h2><button type="button" id="history-close">关闭</button></div>
+      <div id="admin-history-rows"></div>
+      <button type="button" id="admin-history-more" hidden>查看更多</button>
+    </dialog>
+    <dialog id="adjust" aria-labelledby="adjust-title">
+      <form id="adjust-form" class="fields">
+        <h2 id="adjust-title"></h2>
+        <p id="adjust-current" class="meta"></p>
+        <label>新负债<input name="debt" inputmode="numeric" pattern="0|[1-9][0-9]*" maxlength="128" required></label>
+        <button id="adjust-zero" type="button">设为 0</button>
+        <button id="adjust-cancel" type="button">取消</button>
+        <button class="primary">确认调整</button>
+        <p id="adjust-status" role="alert"></p>
+      </form>
+    </dialog>
+  </main>
+</body>
+</html>

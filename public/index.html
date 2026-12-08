@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Texas2 德州扑克</title>
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <main>
+    <header><div class="brand"><span class="brand-icon" aria-hidden="true">♠</span> Texas<span class="brand-number">2</span></div><span id="connection" role="status"></span></header>
+    <p id="notice" role="alert" hidden></p>
+    <section id="login-panel" class="panel" hidden>
+    <form id="login">
+      <div class="card-art" aria-hidden="true"><i>Q♥</i><i>A♠</i></div>
+      <h1>德州扑克</h1>
+      <label>昵称<input name="name" maxlength="24" autocomplete="nickname" required></label>
+      <button class="primary">进入大厅</button>
+    </form>
+    <form id="key-login">
+      <label>已有账号密钥<input name="key" type="password" required autocomplete="off" spellcheck="false"></label>
+      <button>使用密钥登录</button>
+    </form>
+    </section>
+    <p id="toast" role="status" hidden></p>
+    <section id="game" hidden>
+      <div class="account">
+        <div><small>玩家</small><strong id="name"></strong></div>
+        <div><small>可用筹码</small><strong id="wallet"></strong></div>
+        <div><small>银行债务</small><strong id="debt"></strong></div>
+      </div>
+      <section id="bank" class="scene" hidden>
+        <button type="button" class="back" id="bank-back">← 返回大厅</button>
+        <div class="hero bank-hero">
+          <div><h1>筹码银行</h1><p>借入筹码参加牌局，用钱包余额归还。</p></div>
+          <div class="chip-art" aria-hidden="true"><i></i><i></i><i>♠</i></div>
+        </div>
+        <form id="bank-form" class="panel bank-form">
+          <label>筹码金额<input name="amount" inputmode="numeric" pattern="[1-9][0-9]*" maxlength="128" value="1000" required></label>
+          <div class="presets" aria-label="快捷金额">
+            <button type="button" data-amount="200">200</button>
+            <button type="button" data-amount="500">500</button>
+            <button type="button" data-amount="1000">1,000</button>
+            <button type="button" data-amount="5000">5,000</button>
+          </div>
+          <div class="bank-actions"><button value="repay">归还</button><button value="borrow" class="primary">借入</button></div>
+          <p id="bank-feedback" role="status" hidden></p>
+        </form>
+        <section class="panel bank-history" aria-labelledby="history-title">
+          <h2 id="history-title">筹码流水</h2>
+          <p class="meta">借还记录长期保留，牌桌输赢在服务重启后清空。</p>
+          <p id="history-status" role="status" hidden></p>
+          <ul id="history-list"></ul>
+          <button type="button" id="history-more" hidden>查看更多</button>
+        </section>
+      </section>
+      <section id="lobby" class="scene">
+        <div class="lobby-profile"><button type="button" id="rename">修改昵称</button><button type="button" id="logout">退出登录</button></div>
+        <div class="hero lobby-hero">
+          <div><h1>牌桌大厅</h1><p id="online"></p><button type="button" id="create-shortcut" class="primary">＋ 创建牌桌</button></div>
+          <div class="card-art" aria-hidden="true"><i>Q♥</i><i>A♠</i></div>
+        </div>
+        <button type="button" id="open-bank" class="panel bank-entry"><span>◉</span> 筹码银行 <span>›</span></button>
+        <h2>可加入的牌桌</h2>
+        <div id="rooms"></div>
+      </section>
+      <section id="table" class="scene" hidden>
+        <button type="button" class="back" id="table-back">← 返回大厅</button>
+        <div class="heading"><h1 id="table-name"></h1><span id="table-blinds"></span></div>
+        <div class="heading table-phase"><span id="phase"></span><span id="clock" aria-label="剩余秒数"></span></div>
+        <div id="felt">
+          <div class="rail" aria-hidden="true"></div>
+          <div id="deck-origin" aria-hidden="true">♠</div>
+          <div id="seats"></div>
+          <div class="board-area"><div id="pot"></div><div id="board" class="cards" aria-label="公共牌"></div></div>
+        </div>
+        <div id="result" hidden></div>
+        <section id="controls" class="panel">
+          <button type="button" id="swap-open" hidden>调换座位</button>
+          <p id="status"></p>
+          <div id="actions"></div>
+        </section>
+        <details class="panel" id="settings">
+          <summary>牌桌设置</summary>
+          <div class="row toggles">
+            <label><input id="auto" type="checkbox"> 自动准备下一局</label>
+            <label><input id="sound" type="checkbox"> 音效</label>
+          </div>
+          <form id="topup" class="row">
+            <label>补充金额<input name="amount" inputmode="numeric" pattern="[1-9][0-9]*" value="100" required></label>
+            <button>补充筹码</button>
+          </form>
+          <form id="blinds" class="row">
+            <label>小盲<input name="small" type="number" min="1" required></label>
+            <label>大盲<input name="big" type="number" min="2" required></label>
+            <label>行动限时（秒）<input name="actionSeconds" type="number" min="0" max="86400" required></label>
+            <label>准备限时（秒）<input name="readySeconds" type="number" min="0" max="86400" required></label>
+            <label class="kick-setting"><input type="checkbox" name="kickBelowMin"> 筹码低于带入下限时踢出</label>
+            <small>填 0 表示不限时</small>
+            <button>更新房间设置</button>
+          </form>
+          <div class="row"><button id="schedule">预约离桌</button><button id="leave">离桌</button></div>
+        </details>
+        <section class="panel hand-log"><h2>本局记录</h2><ol id="hand-log"></ol></section>
+      </section>
+      <dialog id="overlay" aria-labelledby="overlay-title">
+        <div class="heading"><h2 id="overlay-title"></h2><button type="button" id="overlay-close" aria-label="关闭">×</button></div>
+        <div id="overlay-content"></div>
+      </dialog>
+      <div id="create-storage" hidden>
+          <form id="create" class="fields">
+            <label>牌桌名称<input name="name" maxlength="32" value="好友桌" required></label>
+            <label>座位数<input type="number" name="capacity" min="2" max="12" value="6" required></label>
+            <label>小盲<input type="number" name="small" min="1" value="5" required></label>
+            <label>大盲<input type="number" name="big" min="2" value="10" required></label>
+            <label>最低带入<input type="number" name="min" min="2" value="100" required></label>
+            <label>最高带入<input type="number" name="max" min="2" value="1000" required></label>
+            <label>我的带入<input name="amount" inputmode="numeric" pattern="[1-9][0-9]*" value="200" required></label>
+            <label>行动限时（秒）<input name="actionSeconds" type="number" min="0" max="86400" value="0" required></label>
+            <label>准备限时（秒）<input name="readySeconds" type="number" min="0" max="86400" value="0" required></label>
+            <label class="kick-setting"><input type="checkbox" name="kickBelowMin"> 筹码低于带入下限时踢出</label>
+            <small>填 0 表示不限时</small>
+            <button class="primary">创建并坐下</button>
+          </form>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

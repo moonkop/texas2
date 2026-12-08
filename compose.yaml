@@ -1,0 +1,15 @@
+services:
+  texas2:
+    image: texas2:local
+    build: .
+    init: true
+    restart: unless-stopped
+    ports:
+      - "${TEXAS_HOST_PORT:-3000}:3000"
+    environment:
+      - TEXAS_ADMIN_TOKEN
+    volumes:
+      - texas-data:/app/data
+
+volumes:
+  texas-data:
